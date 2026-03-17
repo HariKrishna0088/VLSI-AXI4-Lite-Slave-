@@ -5,65 +5,65 @@
   <img src="https://img.shields.io/badge/Must_Know-SoC_Design-critical?style=for-the-badge" alt="SoC"/>
 </p>
 
-# 🔌 AXI4-Lite Slave Interface — Verilog HDL
+# ðŸ”Œ AXI4-Lite Slave Interface â€” Verilog HDL
 
-> A synthesizable AXI4-Lite slave implementing the ARM AMBA bus protocol with 5-channel handshaking, memory-mapped register bank, byte-strobe support, and comprehensive testbench — **the #1 most asked VLSI IP in SoC design interviews**.
+> A synthesizable AXI4-Lite slave implementing the ARM AMBA bus protocol with 5-channel handshaking, memory-mapped register bank, byte-strobe support, and comprehensive testbench â€” **the #1 most asked VLSI IP in SoC design interviews**.
 
 ---
 
-## 🔍 Overview
+## ðŸ” Overview
 
-**AXI4-Lite** is the industry-standard on-chip bus interface used in **every modern ARM-based SoC**. It is a simplified version of AXI4, designed for simple memory-mapped register access — the backbone of peripheral integration in chip design (Xilinx Vivado, Synopsys, Cadence).
+**AXI4-Lite** is the industry-standard on-chip bus interface used in **every modern ARM-based SoC**. It is a simplified version of AXI4, designed for simple memory-mapped register access â€” the backbone of peripheral integration in chip design (Xilinx Vivado, Synopsys, Cadence).
 
 ### Key Highlights
-- 🏭 **ARM AMBA Standard** — Industry's most-used on-chip bus protocol
-- 📡 **5-Channel Design** — AW, W, B (write) + AR, R (read)
-- 🤝 **Full Handshaking** — VALID/READY protocol on all channels
-- 🔧 **Byte Strobes** — Per-byte write enable (WSTRB)
-- 📋 **4 Registers** — Memory-mapped register bank with direct output ports
-- ✅ **14 Test Cases** — Writes, reads, byte strobes, overwrites
-- 📊 **VCD Waveform** — Full AXI protocol timing visualization
+- ðŸ­ **ARM AMBA Standard** â€” Industry's most-used on-chip bus protocol
+- ðŸ“¡ **5-Channel Design** â€” AW, W, B (write) + AR, R (read)
+- ðŸ¤ **Full Handshaking** â€” VALID/READY protocol on all channels
+- ðŸ”§ **Byte Strobes** â€” Per-byte write enable (WSTRB)
+- ðŸ“‹ **4 Registers** â€” Memory-mapped register bank with direct output ports
+- âœ… **14 Test Cases** â€” Writes, reads, byte strobes, overwrites
+- ðŸ“Š **VCD Waveform** â€” Full AXI protocol timing visualization
 
 ---
 
-## 🏗️ Architecture
+## ðŸ—ï¸ Architecture
 
 ```
            AXI4-Lite Bus Master
-                │
-    ┌───────────┼───────────────────────────────┐
-    │           │   AXI4-LITE SLAVE             │
-    │   ┌───────┴───────┐                       │
-    │   │ Write Address │  AW Channel           │
-    │   │ (AWADDR,      │──────────┐            │
-    │   │  AWVALID,     │          │            │
-    │   │  AWREADY)     │          ▼            │
-    │   └───────────────┘    ┌──────────┐       │
-    │   ┌───────────────┐    │ Register │       │
-    │   │ Write Data    │    │ Bank     │       │
-    │   │ (WDATA, WSTRB,│───►│          │       │
-    │   │  WVALID,      │    │ REG0     │───────┤──► reg0_out
-    │   │  WREADY)      │    │ REG1     │───────┤──► reg1_out
-    │   └───────────────┘    │ REG2     │───────┤──► reg2_out
-    │   ┌───────────────┐    │ REG3     │───────┤──► reg3_out
-    │   │ Write Response│◄───│          │       │
-    │   │ (BRESP,       │    └──────────┘       │
-    │   │  BVALID,      │          ▲            │
-    │   │  BREADY)      │          │            │
-    │   └───────────────┘          │            │
-    │   ┌───────────────┐    ┌─────┴──────┐    │
-    │   │ Read Address  │    │ Read Data   │    │
-    │   │ (ARADDR,      │───►│ (RDATA,     │    │
-    │   │  ARVALID,     │    │  RRESP,     │    │
-    │   │  ARREADY)     │    │  RVALID,    │    │
-    │   └───────────────┘    │  RREADY)    │    │
-    │                        └────────────┘    │
-    └──────────────────────────────────────────┘
+                â”‚
+    â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+    â”‚           â”‚   AXI4-LITE SLAVE             â”‚
+    â”‚   â”Œâ”€â”€â”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”€â”                       â”‚
+    â”‚   â”‚ Write Address â”‚  AW Channel           â”‚
+    â”‚   â”‚ (AWADDR,      â”‚â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”            â”‚
+    â”‚   â”‚  AWVALID,     â”‚          â”‚            â”‚
+    â”‚   â”‚  AWREADY)     â”‚          â–¼            â”‚
+    â”‚   â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜    â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”       â”‚
+    â”‚   â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”    â”‚ Register â”‚       â”‚
+    â”‚   â”‚ Write Data    â”‚    â”‚ Bank     â”‚       â”‚
+    â”‚   â”‚ (WDATA, WSTRB,â”‚â”€â”€â”€â–ºâ”‚          â”‚       â”‚
+    â”‚   â”‚  WVALID,      â”‚    â”‚ REG0     â”‚â”€â”€â”€â”€â”€â”€â”€â”¤â”€â”€â–º reg0_out
+    â”‚   â”‚  WREADY)      â”‚    â”‚ REG1     â”‚â”€â”€â”€â”€â”€â”€â”€â”¤â”€â”€â–º reg1_out
+    â”‚   â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜    â”‚ REG2     â”‚â”€â”€â”€â”€â”€â”€â”€â”¤â”€â”€â–º reg2_out
+    â”‚   â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”    â”‚ REG3     â”‚â”€â”€â”€â”€â”€â”€â”€â”¤â”€â”€â–º reg3_out
+    â”‚   â”‚ Write Responseâ”‚â—„â”€â”€â”€â”‚          â”‚       â”‚
+    â”‚   â”‚ (BRESP,       â”‚    â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜       â”‚
+    â”‚   â”‚  BVALID,      â”‚          â–²            â”‚
+    â”‚   â”‚  BREADY)      â”‚          â”‚            â”‚
+    â”‚   â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜          â”‚            â”‚
+    â”‚   â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”    â”Œâ”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”    â”‚
+    â”‚   â”‚ Read Address  â”‚    â”‚ Read Data   â”‚    â”‚
+    â”‚   â”‚ (ARADDR,      â”‚â”€â”€â”€â–ºâ”‚ (RDATA,     â”‚    â”‚
+    â”‚   â”‚  ARVALID,     â”‚    â”‚  RRESP,     â”‚    â”‚
+    â”‚   â”‚  ARREADY)     â”‚    â”‚  RVALID,    â”‚    â”‚
+    â”‚   â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜    â”‚  RREADY)    â”‚    â”‚
+    â”‚                        â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜    â”‚
+    â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
 ---
 
-## 📋 Register Map
+## ðŸ“‹ Register Map
 
 | Address | Register | Access | Description |
 |:-------:|:--------:|:------:|:------------|
@@ -74,44 +74,44 @@
 
 ---
 
-## 📡 AXI4-Lite Handshake Protocol
+## ðŸ“¡ AXI4-Lite Handshake Protocol
 
 ```
-              VALID ────────────┐  ┌────────── Transfer
-                                │  │           occurs here
-                                ▼  ▼
-         ┌──────────────────────┐  ┌──────
-VALID    │                      │  │
-         ┘                      └──┘
+              VALID â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Transfer
+                                â”‚  â”‚           occurs here
+                                â–¼  â–¼
+         â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€
+VALID    â”‚                      â”‚  â”‚
+         â”˜                      â””â”€â”€â”˜
 
-         ┌──────┐
-READY    │      │
-         ┘      └──────────────────────────
+         â”Œâ”€â”€â”€â”€â”€â”€â”
+READY    â”‚      â”‚
+         â”˜      â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
-              ↑
-              │
+              â†‘
+              â”‚
          Both HIGH = Handshake complete
 ```
 
 ---
 
-## 📁 File Structure
+## ðŸ“ File Structure
 
 ```
 VLSI-AXI4-Lite-Slave/
-├── src/
-│   └── axi4_lite_slave.v       # AXI4-Lite Slave module
-├── testbench/
-│   └── axi4_lite_slave_tb.v    # Comprehensive testbench
-├── docs/
-├── .gitignore
-├── LICENSE
-└── README.md
+â”œâ”€â”€ src/
+â”‚   â””â”€â”€ axi4_lite_slave.v       # AXI4-Lite Slave module
+â”œâ”€â”€ testbench/
+â”‚   â””â”€â”€ axi4_lite_slave_tb.v    # Comprehensive testbench
+â”œâ”€â”€ docs/
+â”œâ”€â”€ .gitignore
+â”œâ”€â”€ LICENSE
+â””â”€â”€ README.md
 ```
 
 ---
 
-## 🚀 Simulation Guide
+## ðŸš€ Simulation Guide
 
 ```bash
 iverilog -o axi_sim src/axi4_lite_slave.v testbench/axi4_lite_slave_tb.v
@@ -144,25 +144,25 @@ gtkwave axi4_lite_slave_tb.vcd
 
 ---
 
-## 💡 Why This Matters for Your Career
+## ðŸ’¡ Why This Matters for Your Career
 
 > **Every VLSI design interview for SoC companies (Qualcomm, Intel, AMD, Samsung, Texas Instruments, Broadcom) asks about AXI protocol.** Having a working implementation on GitHub demonstrates practical understanding beyond textbook knowledge.
 
 ### Where AXI4-Lite is Used
-- 🏭 **Xilinx Vivado Custom IP** — Every custom peripheral uses AXI4-Lite
-- 🔧 **SoC Register Access** — CPU ↔ Peripheral communication
-- 📊 **Control/Status Registers** — Configuration interfaces for IP cores
-- 🔌 **FPGA System Integration** — Connecting custom logic to ARM/MicroBlaze processors
+- ðŸ­ **Xilinx Vivado Custom IP** â€” Every custom peripheral uses AXI4-Lite
+- ðŸ”§ **SoC Register Access** â€” CPU â†” Peripheral communication
+- ðŸ“Š **Control/Status Registers** â€” Configuration interfaces for IP cores
+- ðŸ”Œ **FPGA System Integration** â€” Connecting custom logic to ARM/MicroBlaze processors
 
 ---
 
-## 👨‍💻 Author
+## ðŸ‘¨â€ðŸ’» Author
 
-**Daggolu Hari Krishna** — B.Tech ECE | JNTUA College of Engineering, Kalikiri
+**Daggolu Hari Krishna** â€” B.Tech ECE | JNTUA College of Engineering, Kalikiri
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=flat-square&logo=linkedin)](https://linkedin.com/in/harikrishnadaggolu)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/contacthari88/)
 [![GitHub](https://img.shields.io/badge/GitHub-HariKrishna0088-black?style=flat-square&logo=github)](https://github.com/HariKrishna0088)
 
 ---
 
-<p align="center">⭐ Star this repo if you found it useful! ⭐</p>
+<p align="center">â­ Star this repo if you found it useful! â­</p>
